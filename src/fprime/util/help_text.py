@@ -79,6 +79,13 @@ Contextual Examples:
   -- Build Everything --
   {EXECUTABLE} build --all
 
+A repository may hold several projects, each in its own folder with its own settings.ini, CMakeLists.txt calling project(), build caches and build artifacts. Supplying the '--each-project' flag to 'generate', 'build', 'check' or 'purge' finds the project folders below the current working directory and runs the command in each folder, one separate run per folder, with the remaining arguments passed to every run. The search does not look inside a project folder, and skips hidden directories, build caches, nested git repositories (e.g. submodules), and the framework and libraries named by a project folder's settings.ini. A failure in one folder does not stop the others; the failed folders are listed at the end and the exit code is non-zero. '--each-project' cannot be combined with '-r/--root', '-p/--path' or '--build-cache'.
+
+  -- Generate and Build Every Project Folder of a Repository --
+  cd my-repository
+  {EXECUTABLE} generate --each-project
+  {EXECUTABLE} build --each-project
+
 """,
     "subparsers_description": f"""Commands supported by {EXECUTABLE} ({VERSION})
 

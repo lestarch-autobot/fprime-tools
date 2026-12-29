@@ -17,6 +17,13 @@ from fprime.fbuild.target import Target
 from fprime.fbuild.types import BuildType
 
 
+EACH_PROJECT_HELP = (
+    "Run this command in every project folder found below the working directory, one separate run per "
+    "folder. A project folder holds a settings.ini and a CMakeLists.txt that calls project(). "
+    "The framework and libraries are not project folders."
+)
+
+
 def get_target(parsed: argparse.Namespace) -> Target:
     """Gets the target given the argparse namespace
 
@@ -187,6 +194,13 @@ def add_target_parser(
             type=int,
             help="Parallel build job count. Default: build tool default (make: 1, ninja: # of cores)",
         )
+        if target.mnemonic in ["build", "check"]:
+            parser.add_argument(
+                "--each-project",
+                action="store_true",
+                default=False,
+                help=EACH_PROJECT_HELP,
+            )
     parser, flags = existing[target.mnemonic]
     new_flags = [flag for flag in target.flags if flag not in flags]
     for flag in new_flags:
@@ -291,6 +305,13 @@ def add_special_targets(
         parents=[common],
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
+    for each_parser in [generate_parser, purge_parser]:
+        each_parser.add_argument(
+            "--each-project",
+            action="store_true",
+            default=False,
+            help=EACH_PROJECT_HELP,
+        )
     purge_parser.add_argument(
         "-f",
         "--force",
