@@ -98,7 +98,10 @@ def run_fbuild_cli(
 
 def purge(build: Build, parsed: argparse.Namespace):
     for purge_build in Build.get_build_list(
-        build, parsed.build_cache, ignore_invalid=parsed.force
+        build,
+        parsed.build_cache,
+        ignore_invalid=parsed.force,
+        preset=getattr(parsed, "preset", None),
     ):
         print(
             f"[INFO] {parsed.command.title()} build directory at: {purge_build.build_dir}"
